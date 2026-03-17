@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxury Cover Letter Builder — AI-Powered Tool</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#f5f2ed;--surface:#faf8f5;--ink:#1a1714;--ink-soft:#5c5650;--ink-faint:#9e9890;
+  --accent:#8b6f47;--accent-light:#d4b896;--accent-pale:#ede5d8;--border:#d9d3c8;
+  --green:#4a7c5c;--green-pale:#f0f7f3;--green-border:#b8d8c5;
+  --blue:#3a5f8a;--blue-pale:#eef3f8;--blue-border:#b0c8e0;
+  --purple:#6b4f8a;--purple-pale:#f3eff8;--purple-border:#c5b0d8;
+  --red:#c0392b;--red-pale:#fdf0f0;--red-border:#f5c6c6;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;min-height:100vh;}
+header{background:var(--ink);color:var(--surface);padding:2rem 3rem 1.6rem;display:flex;justify-content:space-between;align-items:flex-end;}
+header h1{font-size:1rem;font-weight:300;letter-spacing:.25em;text-transform:uppercase;font-family:'DM Mono',monospace;}
+header p{font-size:.9rem;font-style:italic;color:var(--accent-light);font-weight:300;}
+.container{max-width:1340px;margin:0 auto;padding:2.5rem 3rem;display:grid;grid-template-columns:340px 1fr;gap:2.5rem;align-items:start;}
+.panel{position:sticky;top:2rem;display:flex;flex-direction:column;gap:1.5rem;max-height:calc(100vh - 4rem);overflow-y:auto;padding-right:4px;}
+.panel::-webkit-scrollbar{width:3px;}.panel::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+.lbl{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:.55rem;}
+.opts{display:flex;flex-direction:column;gap:.3rem;}
+.opt{background:var(--surface);border:1px solid var(--border);border-radius:2px;padding:.55rem .85rem;font-family:'Cormorant Garamond',serif;font-size:.96rem;color:var(--ink-soft);cursor:pointer;text-align:left;transition:all .15s;line-height:1.3;}
+.opt:hover{border-color:var(--accent);color:var(--ink);background:var(--accent-pale);}
+.opt.active{background:var(--ink);border-color:var(--ink);color:#faf8f5;}
+.opt .sub{font-size:.72rem;font-style:italic;opacity:.6;display:block;margin-top:.1rem;}
+.lang-toggle{display:flex;border:1px solid var(--border);border-radius:2px;overflow:hidden;}
+.lang-btn{flex:1;padding:.5rem;background:var(--surface);border:none;font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.1em;cursor:pointer;transition:all .15s;color:var(--ink-soft);}
+.lang-btn.active{background:var(--ink);color:white;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:2px;overflow:hidden;}
+.card-hd{display:flex;justify-content:space-between;align-items:center;padding:.7rem 1rem;border-bottom:1px solid var(--border);}
+.card-hd.a{background:var(--accent-pale);}.card-hd.b{background:var(--blue-pale);}
+.card-hd .lbl{margin:0;}.card-hd.a .lbl{color:var(--accent);}.card-hd.b .lbl{color:var(--blue);}
+.badge{font-family:'DM Mono',monospace;font-size:.5rem;letter-spacing:.12em;text-transform:uppercase;padding:.16rem .45rem;border-radius:20px;}
+.ba{background:var(--accent);color:white;}.bb{background:var(--blue);color:white;}
+textarea.jd{width:100%;min-height:95px;padding:.8rem 1rem;border:none;background:transparent;font-family:'DM Mono',monospace;font-size:.68rem;color:var(--ink);resize:vertical;line-height:1.6;outline:none;}
+textarea.jd::placeholder{color:var(--ink-faint);}
+.abtn{display:block;width:calc(100% - 2rem);margin:0 1rem 1rem;padding:.55rem;border:none;font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all .2s;}
+.abtn-dk{background:var(--ink);color:white;}.abtn-dk:hover{background:var(--accent);}.abtn-dk:disabled{opacity:.4;cursor:not-allowed;}
+.abtn-bl{background:var(--blue);color:white;}.abtn-bl:hover{background:#2d4d73;}.abtn-bl:disabled{opacity:.4;cursor:not-allowed;}
+.strip{display:none;margin:0 1rem 1rem;padding:.8rem 1rem;border-radius:2px;font-size:.82rem;line-height:1.6;}
+.strip.g{background:var(--green-pale);border:1px solid var(--green-border);}
+.slbl{font-family:'DM Mono',monospace;font-size:.54rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.35rem;}
+.slbl.g{color:var(--green);}.slbl.b{color:var(--blue);}
+.q-wrap{padding:0 1rem;margin-bottom:.5rem;display:flex;flex-direction:column;gap:.75rem;}
+.q-item{display:flex;flex-direction:column;gap:.3rem;}
+.q-lbl{font-family:'DM Mono',monospace;font-size:.58rem;color:var(--blue);letter-spacing:.1em;}
+.q-txt{font-size:.88rem;color:var(--ink);line-height:1.5;font-style:italic;}
+.q-ans{width:100%;padding:.5rem .7rem;border:1px solid var(--blue-border);border-radius:2px;background:white;font-family:'Cormorant Garamond',serif;font-size:.93rem;color:var(--ink);resize:none;outline:none;min-height:50px;line-height:1.5;transition:border-color .15s;}
+.q-ans:focus{border-color:var(--blue);}
+.q-ans::placeholder{color:var(--ink-faint);font-style:italic;font-size:.86rem;}
+.conn-result{display:none;margin:0 1rem 1rem;padding:.95rem 1.05rem;background:var(--blue-pale);border:1px solid var(--blue-border);border-radius:2px;position:relative;}
+.conn-txt{font-size:.91rem;line-height:1.75;color:var(--ink);font-style:italic;}
+.csm-btn{position:absolute;top:.65rem;right:.65rem;background:var(--blue);color:white;border:none;font-family:'DM Mono',monospace;font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .5rem;border-radius:2px;cursor:pointer;}
+.regen{font-family:'DM Mono',monospace;font-size:.56rem;color:var(--blue);cursor:pointer;text-decoration:underline;letter-spacing:.08em;margin:0 1rem 1rem;display:none;}
+.cv-box{display:none;background:var(--accent-pale);border:1px solid var(--accent-light);border-radius:2px;padding:.95rem 1.05rem;}
+.cv-box .lbl{color:var(--accent);}
+.cv-items{list-style:none;}
+.cv-items li{font-size:.84rem;padding:.22rem 0 .22rem 1rem;position:relative;line-height:1.4;}
+.cv-items li::before{content:'→';position:absolute;left:0;color:var(--accent);font-size:.74rem;}
+/* output */
+.out-area{background:var(--surface);border:1px solid var(--border);border-radius:2px;padding:2.8rem;min-height:600px;}
+.out-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.8rem;padding-bottom:1.1rem;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:.7rem;}
+.out-tags{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;}
+.tag{font-family:'DM Mono',monospace;font-size:.54rem;letter-spacing:.15em;text-transform:uppercase;padding:.22rem .5rem;border:1px solid var(--accent-light);color:var(--accent);border-radius:20px;background:var(--accent-pale);}
+.tag.bt{border-color:var(--blue-border);color:var(--blue);background:var(--blue-pale);}
+.tag.pt{border-color:var(--purple-border);color:var(--purple);background:var(--purple-pale);}
+.tag.rt{border-color:var(--red-border);color:var(--red);background:var(--red-pale);}
+.btn-row{display:flex;gap:.45rem;flex-wrap:wrap;}
+.cbtn{border:none;padding:.45rem 1rem;font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all .2s;white-space:nowrap;}
+.cbtn-dk{background:var(--ink);color:white;}.cbtn-dk:hover{background:var(--accent);}
+.cbtn-dk.ok{background:var(--green);}
+.cbtn-pu{background:var(--purple-pale);color:var(--purple);border:1px solid var(--purple-border);}
+.cbtn-pu:hover{background:var(--purple);color:white;border-color:var(--purple);}
+.cbtn-pu:disabled{opacity:.4;cursor:not-allowed;}
+.cbtn-pu.on{background:var(--purple);color:white;border-color:var(--purple);}
+.cbtn-re{background:var(--red-pale);color:var(--red);border:1px solid var(--red-border);}
+.cbtn-re:hover{background:var(--red);color:white;border-color:var(--red);}
+.cbtn-re:disabled{opacity:.4;cursor:not-allowed;}
+/* view toggle */
+.vtog{display:flex;margin-bottom:1.4rem;border:1px solid var(--border);border-radius:2px;overflow:hidden;width:fit-content;}
+.vbtn{padding:.38rem .85rem;background:var(--surface);border:none;font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;color:var(--ink-faint);transition:all .15s;}
+.vbtn.active{background:var(--ink);color:white;}
+.lv{display:block;}
+.letter-body p{font-size:1.03rem;line-height:1.88;margin-bottom:1em;}
+.ph{color:var(--accent);font-style:italic;font-weight:500;border-bottom:1px dashed var(--accent);}
+.ph-b{background:#eef3f8;border-bottom:2px solid var(--blue);padding:0 2px;}
+/* diff */
+.diff-view{display:none;}
+.diff-note{font-family:'DM Mono',monospace;font-size:.6rem;color:var(--ink-faint);letter-spacing:.1em;margin-bottom:1.1rem;}
+.diff-sec{margin-bottom:1.4rem;}
+.dlbl{font-family:'DM Mono',monospace;font-size:.54rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.45rem;padding:.18rem .45rem;border-radius:2px;display:inline-block;}
+.dlbl.be{background:var(--red-pale);color:var(--red);border:1px solid var(--red-border);}
+.dlbl.af{background:var(--purple-pale);color:var(--purple);border:1px solid var(--purple-border);}
+.dtxt{font-size:.93rem;line-height:1.78;padding:.75rem .95rem;border-radius:2px;}
+.dtxt.be{background:#fdf8f8;border:1px solid var(--red-border);color:var(--ink-soft);}
+.dtxt.af{background:var(--purple-pale);border:1px solid var(--purple-border);color:var(--ink);}
+/* empty */
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:400px;text-align:center;color:var(--ink-faint);}
+.empty .big{font-size:3rem;margin-bottom:1rem;opacity:.2;}
+.empty p{font-size:.98rem;font-style:italic;line-height:1.8;}
+/* company warning */
+.co-warn{display:none;margin-bottom:1.2rem;padding:.7rem 1rem;background:var(--red-pale);border:1px solid var(--red-border);border-radius:2px;font-family:'DM Mono',monospace;font-size:.6rem;color:var(--red);letter-spacing:.06em;line-height:1.6;}
+/* chat */
+.chat-section{margin-top:2rem;border-top:2px solid var(--ink);padding-top:1.5rem;}
+.chat-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:.9rem;}
+.chat-title{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);}
+.chat-sub{font-size:.8rem;color:var(--ink-faint);font-style:italic;margin-top:.18rem;}
+.chat-msgs{display:flex;flex-direction:column;gap:.85rem;margin-bottom:1rem;max-height:380px;overflow-y:auto;padding-right:4px;}
+.chat-msgs::-webkit-scrollbar{width:3px;}.chat-msgs::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+.msg{display:flex;gap:.65rem;align-items:flex-start;}
+.av{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:.52rem;flex-shrink:0;margin-top:2px;}
+.av.u{background:var(--ink);color:white;}.av.a{background:var(--accent-pale);color:var(--accent);border:1px solid var(--accent-light);}
+.mb{flex:1;font-size:.91rem;line-height:1.7;}
+.mb.u{color:var(--ink-soft);}.mb.a{color:var(--ink);}
+.mb .ml{font-family:'DM Mono',monospace;font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.25rem;}
+.mb.u .ml{color:var(--ink-faint);}.mb.a .ml{color:var(--accent);}
+.apply-btn{display:inline-block;margin-top:.55rem;background:var(--ink);color:white;border:none;padding:.32rem .7rem;font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:background .15s;}
+.apply-btn:hover{background:var(--accent);}.apply-btn.done{background:var(--green);}
+.chat-shortcuts{display:flex;gap:.45rem;margin-bottom:.75rem;flex-wrap:wrap;}
+.sc-btn{padding:.35rem .8rem;font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all .15s;}
+.sc-btn.a{background:var(--accent-pale);color:var(--accent);border:1px solid var(--accent-light);}
+.sc-btn.a:hover{background:var(--accent);color:white;border-color:var(--accent);}
+.sc-btn.n{background:var(--surface);color:var(--ink-soft);border:1px solid var(--border);}
+.sc-btn.n:hover{border-color:var(--accent);color:var(--ink);}
+.chat-row{display:flex;gap:.55rem;align-items:flex-end;}
+.chat-in{flex:1;padding:.7rem .95rem;border:1px solid var(--border);border-radius:2px;background:white;font-family:'Cormorant Garamond',serif;font-size:.98rem;color:var(--ink);resize:none;outline:none;min-height:54px;max-height:140px;line-height:1.55;transition:border-color .15s;}
+.chat-in:focus{border-color:var(--accent);}
+.chat-in::placeholder{color:var(--ink-faint);font-style:italic;}
+.chat-send{background:var(--ink);color:white;border:none;padding:.7rem 1rem;font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;border-radius:2px;white-space:nowrap;height:54px;transition:background .15s;}
+.chat-send:hover{background:var(--accent);}.chat-send:disabled{opacity:.4;cursor:not-allowed;}
+.chat-hint{font-family:'DM Mono',monospace;font-size:.56rem;color:var(--ink-faint);margin-top:.5rem;letter-spacing:.05em;}
+.chat-hint em{background:var(--accent-pale);color:var(--accent);padding:.08rem .3rem;border-radius:20px;margin-right:.25rem;font-style:normal;}
+.spin{display:inline-block;width:9px;height:9px;border:2px solid rgba(255,255,255,.3);border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;margin-right:4px;vertical-align:middle;}
+@keyframes spin{to{transform:rotate(360deg);}}
+@keyframes fi{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+.fi{animation:fi .3s ease;}
+@media(max-width:900px){
+  .container{grid-template-columns:1fr;padding:1.5rem;}
+  .panel{position:static;max-height:none;}
+  header{padding:1.5rem;flex-direction:column;gap:.35rem;align-items:flex-start;}
+  .out-area{padding:1.5rem;}
+}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Cover Letter Builder</h1><p>AI-Powered · Luxury Industry Applications</p></div>
+  <div style="font-family:'DM Mono',monospace;font-size:.6rem;color:#9e8e7e;letter-spacing:.1em">Portfolio Demo · Designed by Alika Li</div>
+</header>
+<div class="container">
+
+<!-- LEFT PANEL -->
+<div class="panel">
+
+  <!-- 00 JD -->
+  <div class="card">
+    <div class="card-hd a"><div class="lbl" style="margin:0">00 — Paste JD</div><span class="badge ba">AI</span></div>
+    <textarea class="jd" id="jdInput" placeholder="Paste the job description here..."></textarea>
+    <button class="abtn abtn-dk" id="analyseBtn" onclick="analyseJD()">Analyse JD</button>
+    <div class="strip g" id="aiStrip"><div class="slbl g">AI Suggestion</div><div id="aiTxt"></div></div>
+  </div>
+
+  <!-- 00b Personal Connection (now includes Why This Company) -->
+  <div class="card" id="qaCard" style="display:none">
+    <div class="card-hd b"><div class="lbl" style="margin:0">00b — Personal Connection + Why [Company]</div><span class="badge bb">Personal</span></div>
+    <div style="padding:.8rem 1rem .45rem;font-size:.86rem;color:var(--ink-soft);font-style:italic;line-height:1.5">Answer briefly. These answers shape your opening and the Why This Company paragraph.</div>
+    <div class="q-wrap" id="qaWrap"></div>
+    <button class="abtn abtn-bl" id="genConnBtn" onclick="generateConnection()">Generate My Connection + Why</button>
+    <div class="conn-result" id="connResult">
+      <div class="slbl b" style="margin-bottom:.35rem">Generated — woven into opening + why section</div>
+      <p class="conn-txt" id="connTxt"></p>
+      <div id="whyConnTxt" style="margin-top:.7rem;font-size:.88rem;color:var(--ink-soft);font-style:italic;border-top:1px solid var(--blue-border);padding-top:.6rem;line-height:1.65;"></div>
+      <button class="csm-btn" onclick="copyConn()">Copy Opening</button>
+    </div>
+    <div class="regen" id="regenLink" onclick="generateConnection()">↺ Regenerate</div>
+  </div>
+
+  <!-- 01 Industry -->
+  <div>
+    <div class="lbl">01 — Industry</div>
+    <div class="opts" id="indOpts">
+      <button class="opt" data-val="fragrance" onclick="selOpt('ind',this)">Fragrance & Beauty<span class="sub">Chanel, Dior, Coty, L'Oréal Luxe, Puig...</span></button>
+      <button class="opt" data-val="fashion" onclick="selOpt('ind',this)">Fashion & Accessories<span class="sub">Saint Laurent, Gucci, Prada, Hermès...</span></button>
+      <button class="opt" data-val="luxury" onclick="selOpt('ind',this)">Luxury (General)<span class="sub">LVMH, Kering, Richemont, multi-brand...</span></button>
+    </div>
+  </div>
+
+  <!-- 02 Role -->
+  <div>
+    <div class="lbl">02 — Role Type</div>
+    <div class="opts" id="roleOpts">
+      <button class="opt" data-val="digital" onclick="selOpt('role',this)">Digital Marketing / Social Media</button>
+      <button class="opt" data-val="pr" onclick="selOpt('role',this)">PR / Communications</button>
+      <button class="opt" data-val="brand" onclick="selOpt('role',this)">Brand Marketing<span class="sub">Strategy-oriented roles</span></button>
+    </div>
+  </div>
+
+  <!-- 03 Language -->
+  <div>
+    <div class="lbl">03 — Language</div>
+    <div class="lang-toggle">
+      <button class="lang-btn active" id="lEN" onclick="setLang('en')">English</button>
+      <button class="lang-btn" id="lFR" onclick="setLang('fr')">Français</button>
+    </div>
+  </div>
+
+  <!-- CV checklist -->
+  <div class="cv-box" id="cvBox">
+    <div class="lbl">CV — Prioritise These</div>
+    <ul class="cv-items" id="cvList"></ul>
+  </div>
+
+</div>
+
+<!-- RIGHT: OUTPUT -->
+<div class="out-area" style="position:relative"><div style="background:var(--accent-pale);border-bottom:1px solid var(--accent-light);padding:.5rem 1.5rem;font-family:'DM Mono',monospace;font-size:.56rem;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin:-2.8rem -2.8rem 2rem -2.8rem">✦ Portfolio Demo — Content fields use placeholders &nbsp;·&nbsp; Designed by Alika Li</div>
+  <div id="emptyState" class="empty">
+    <div class="big">✦</div>
+    <p>Paste a job description and click Analyse —<br>or select Industry + Role Type manually to preview the structure.</p>
+  </div>
+
+  <div id="outContent" style="display:none">
+    <!-- company name warning -->
+    <div class="co-warn" id="coWarn"></div>
+
+    <div class="out-meta">
+      <div class="out-tags" id="tagArea"></div>
+      <div class="btn-row">
+        <button class="cbtn cbtn-pu" id="polishBtn" onclick="polishLetter()">✦ Polish in My Voice</button>
+        <button class="cbtn cbtn-re" id="deAIBtn" onclick="deAILetter()">⊘ De-AI</button>
+        <button class="cbtn cbtn-dk" id="copyBtn" onclick="copyLetter()">Copy Letter</button>
+      </div>
+    </div>
+
+    <!-- view tabs -->
+    <div class="vtog" id="viewTog" style="display:none">
+      <button class="vbtn active" id="vDraft" onclick="switchView('draft')">Template</button>
+      <button class="vbtn" id="vPolished" onclick="switchView('polished')">Polished</button>
+      <button class="vbtn" id="vDeAI" onclick="switchView('deai')" style="display:none">De-AI</button>
+      <button class="vbtn" id="vDiff" onclick="switchView('diff')">Changes</button>
+    </div>
+
+    <div id="draftView" class="lv"><div class="letter-body" id="letterOut"></div></div>
+    <div id="polishedView" class="lv" style="display:none"><div class="letter-body" id="polishedOut"></div></div>
+    <div id="deaiView" class="lv" style="display:none"><div class="letter-body" id="deaiOut"></div></div>
+    <div class="diff-view" id="diffView"><div class="diff-note">Changes made during processing — rewritten paragraphs shown below.</div><div id="diffContent"></div></div>
+
+    <!-- CHAT -->
+    <div class="chat-section">
+      <div class="chat-hd">
+        <div>
+          <div class="chat-title">✦ Chat — Refine Your Letter</div>
+          <div class="chat-sub">中文英文都可以 · AI 已讀取你目前的信件內容</div>
+        </div>
+        <button onclick="clearChat()" style="background:none;border:1px solid var(--border);padding:.22rem .55rem;border-radius:2px;font-family:'DM Mono',monospace;font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);cursor:pointer">Clear</button>
+      </div>
+      <div class="chat-msgs" id="chatMsgs">
+        <div class="msg">
+          <div class="av a">A</div>
+          <div class="mb a"><div class="ml">Assistant</div>
+          Hi! I can see your cover letter. Tell me what you'd like to change — for example: 'the opening feels too formal', 'shorten the experience paragraph', 'add a personal story about this brand'. Once I revise it, you can apply the changes with one click.</div>
+        </div>
+      </div>
+      <div class="chat-shortcuts">
+        <button class="sc-btn a" onclick="digStory()">✦ Dig My Story</button>
+        <button class="sc-btn n" onclick="quickShorten()">Shorten Letter</button>
+        <button class="sc-btn n" onclick="quickTranslate()">↔ Switch Language</button>
+      </div>
+      <div class="chat-row">
+        <textarea class="chat-in" id="chatIn" placeholder="e.g. 開頭感覺太正式，自然一點 / The experience paragraph is too long / 幫我改成法文…" rows="2" onkeydown="chatKey(event)"></textarea>
+        <button class="chat-send" id="chatSend" onclick="sendChat()">Send</button>
+      </div>
+      <div class="chat-hint"><em>tip</em>Press Enter to send · Shift+Enter for new line · AI reads your current letter</div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+// ─── STATE ────────────────────────────────────────────────────────
+const S = {
+  ind: null, role: null, lang: 'en',
+  company: '', jd: '',
+  questions: [],          // from JD analysis
+  connSentence: null,     // opening personal sentence
+  whySentence: null,      // why this company sentence
+  polished: null,
+  deai: null,
+  currentView: 'draft',
+  chatHistory: []
+};
+
+// ─── CONTENT ──────────────────────────────────────────────────────
+const HOOKS = {
+  fragrance:{
+    en:`I have always been attentive to the fragrances people wear around me. I often find myself wondering why they chose that scent, what image they want to project, and whether it truly reflects who they are. This curiosity about the emotional and personal dimension of fragrance is what first drew me toward beauty and luxury marketing.`,
+    fr:`J'ai toujours été attentive aux parfums que portent les personnes autour de moi. Je me demande souvent pourquoi elles ont choisi ce parfum, quelle image elles souhaitent projeter, et si cela reflète vraiment qui elles sont. Cette curiosité pour la dimension émotionnelle et personnelle du parfum est ce qui m'a conduite vers le marketing de la beauté et du luxe.`
+  },
+  fashion:{
+    en:`I have always noticed the way fashion communicates before a word is spoken. Growing up between different cultures, I became aware early on that clothes, accessories, and brands carry meaning that goes far beyond function — they express identity, aspiration, and belonging. That intersection of culture and creativity is what drew me toward luxury fashion.`,
+    fr:`J'ai toujours remarqué la façon dont la mode communique avant même qu'un mot soit prononcé. En grandissant entre différentes cultures, j'ai compris très tôt que les vêtements, les accessoires et les marques portent un sens qui dépasse largement la fonction. C'est cette intersection entre culture et créativité qui m'a attirée vers la mode de luxe.`
+  },
+  luxury:{
+    en:`I have always been drawn to brands that carry more than a product — brands that tell a story, hold a heritage, and create a world that people genuinely want to be part of. That idea of meaning-making through objects and experiences is what first sparked my interest in luxury marketing.`,
+    fr:`J'ai toujours été attirée par les marques qui portent bien plus qu'un produit — des marques qui racontent une histoire, transmettent un héritage, et créent un univers auquel les gens souhaitent vraiment appartenir. C'est ce qui m'a amenée vers le marketing du luxe.`
+  }
+};
+
+const EXP = {
+  digital:{
+    en:`[DIGITAL EXPERIENCE PARAGRAPH — auto-generated from your profile]\n\nThis section summarises your paid media campaigns, social media management, and analytics experience. Key metrics (reach, CTR, CPC) are pulled from your CV. An APAC market insight paragraph is added if relevant to the role.`,
+    fr:`[PARAGRAPHE EXPÉRIENCE DIGITALE — généré depuis votre profil]\n\nCette section résume vos campagnes paid media, votre gestion des réseaux sociaux et votre expérience en analytics. Les métriques clés sont extraites de votre CV. Un paragraphe sur les marchés APAC est ajouté si pertinent.`
+  },
+  pr:{
+    en:`[PR / COMMUNICATIONS PARAGRAPH — auto-generated from your profile]\n\nThis section covers your editorial leadership, brand ambassador coordination, and copywriting experience. Company names are reframed with context for European readers unfamiliar with Asian organisations. Your multilingual background closes the paragraph.`,
+    fr:`[PARAGRAPHE PR / COMMUNICATION — généré depuis votre profil]\n\nCette section couvre votre direction éditoriale, coordination d'ambassadeurs et rédaction externe. Les noms d'entreprises sont reformulés avec contexte pour les recruteurs européens. Votre profil multilingue conclut le paragraphe.`
+  },
+  brand:{
+    en:`[BRAND STRATEGY PARAGRAPH — auto-generated from your profile]\n\nThis section combines analytical work (competitive reports, brand positioning) with campaign execution experience. Your dual Master's programme is referenced to establish strategic credibility. Closes with an APAC market perspective if relevant.`,
+    fr:`[PARAGRAPHE STRATÉGIE DE MARQUE — généré depuis votre profil]\n\nCette section combine analyse compétitive, gestion de contenu et double Master. Un paragraphe APAC est ajouté si pertinent pour le poste.`
+  }
+};
+
+const CLOSING = {
+  en:`Thank you for your time and consideration. I would welcome the opportunity to contribute to your team and learn more in the luxury industry.\n\nYours sincerely,\n[Your Name]`,
+  fr:`Je vous remercie pour l'attention portée à ma candidature et reste disponible pour un entretien à votre convenance.\n\nCordialement,\n[Your Name]`
+};
+
+const INTRO = {
+  en:`I am currently pursuing a dual Master's degree in [Programme] at [SCHOOL 1] and [SCHOOL 2], and I am applying for the [ROLE TITLE] internship starting in [START DATE].`,
+  fr:`Je prépare actuellement un double Master en [Programme] à [ÉCOLE 1] et [ÉCOLE 2], et je postule pour le poste de [INTITULÉ DU POSTE] à partir de [DATE DE DÉBUT].`
+};
+
+const CV_ITEMS = {
+  digital:['[Company A] — Paid campaign: [reach], CTR [x]%, CPC [y]','[Company B] — Social platform management: [metric]','[Company C] — Social media + community management','Skills: GA4, Meta Business Suite, Ahrefs, Canva'],
+  pr:['Editorial leadership — [X] issues, [Y] readers, team of [N]','[Company] — Sub-brand comms + podcast/social coordination','[Company] — External copywriting, B2B communications','Languages: [native language], [language + level], [language + level]'],
+  brand:['[Company] — [X]+ competitive intelligence / brand positioning reports','Education: [School 1] + [School 2], [relevant certification]','Awards: [competition name + result]','[Language profile]']
+};
+
+const IND_LBL = {fragrance:'Fragrance & Beauty',fashion:'Fashion',luxury:'Luxury (General)'};
+const ROLE_LBL = {digital:'Digital Marketing',pr:'PR / Communications',brand:'Brand Marketing'};
+
+// known luxury brand names to watch out for cross-contamination
+const BRAND_NAMES = ['Chanel','Dior','Louis Vuitton','Gucci','Prada','Hermès','Saint Laurent','Givenchy','Balenciaga','Valentino','Celine','Loewe','Bottega Veneta','Burberry','Fendi','Versace','Miu Miu','Dolce & Gabbana','Dolce and Gabbana','Cartier','Tiffany','Van Cleef','Bulgari','Rolex','Omega','Coty','L\'Oréal','Puig','Acqua di Parma','Penhaligon','L\'Artisan','Maison Margiela','Comme des Garçons','Jo Malone','Byredo','Diptyque','Kering','LVMH','Richemont'];
+
+const ALIKA_VOICE = `Alika's authentic voice rules — apply ALL:
+1. OBSERVATION → QUESTION → ACTION: she notices something specific, wonders about it, then does something about it or draws a conclusion. The observation must be concrete and sensory — not a general statement. Her personal story for THIS specific brand comes from her 00b answers and must be used if available. Do NOT use the Bleu de Chanel / Timothée Chalamet anecdote unless target is Chanel. Do NOT use the VCA Alhambra anecdote unless target is Van Cleef & Arpels. Never invent a brand-specific story — only use what she has shared.
+2. HONEST UNCERTAINTY: she says "I think" or "I'm not sure if..." when she genuinely isn't certain. This sounds credible, not weak.
+3. PEOPLE over products: interest comes from watching people — why they chose something, what they're trying to communicate.
+4. "TAUGHT ME" not "I AM SKILLED AT". Experiential framing.
+5. SENTENCE RHYTHM: vary length. Short sentences after long ones. Never 3 same-length sentences in a row.
+6. NO AI PHRASES: never use "passionate", "keen", "leverage", "seamlessly", "dynamic", "spearheaded", "adept", "proficient", "honed". No em-dashes.
+7. Keep all factual data (metrics, company names, dates) exactly as-is. Never invent new facts.`;
+
+// ─── ANALYSE JD ───────────────────────────────────────────────────
+async function analyseJD() {
+  const jd = document.getElementById('jdInput').value.trim();
+  if (!jd) return;
+  S.jd = jd; S.polished = null; S.deai = null;
+  const btn = document.getElementById('analyseBtn');
+  btn.disabled = true; btn.innerHTML = '<span class="spin"></span>Analysing...';
+
+  const prompt = `You are a cover letter and CV assistant for Alika (Yu-Chen Li), applying to luxury industry internships.
+
+Her full skill set (only select from these — never invent):
+- Digital marketing: Meta Ads, Meta Business Suite, GA4, Ahrefs, KPI tracking, SEO analysis, social listening (OpView), HubSpot CRM, content strategy, editorial calendar planning, social media management (IG/FB/LinkedIn), short-form video production & editing (Reels), campaign performance analysis
+- PR / Communications: copywriting, B2B content writing, brand communications, editorial direction, press release style, podcast production, ambassador coordination, community management
+- Brand / Strategy: competitive intelligence reports, brand positioning analysis, consumer behaviour analysis, market research, digital transformation assessment, APAC market insight
+- Tools: Excel, PowerPoint, Word, Canva, HubSpot (basic), Google Workspace
+- Languages: Mandarin (native), English (IELTS 7.5), French (DELF B1)
+- Certifications: Inside LVMH Certification
+
+Return ONLY valid JSON (no markdown):
+{
+  "industry": "fragrance"|"fashion"|"luxury",
+  "role": "digital"|"pr"|"brand",
+  "language": "en"|"fr",
+  "company_name": "exact company name from JD",
+  "questions": [
+    {"label": "Short label", "question": "Specific question in Traditional Chinese (繁體中文) about her real personal experience with THIS brand or industry — sensory, specific, not generic. 1 sentence."},
+    {"label": "Short label", "question": "Another specific question in Traditional Chinese about what genuinely draws her to THIS company — a campaign, product, value, or story she knows. 1 sentence."},
+    {"label": "Why [Company]", "question": "Ask in Traditional Chinese: is there a specific product, campaign, or aspect of [company name] that she genuinely finds interesting or has experienced? 1 sentence."}
+  ],
+  "reasoning": "One sentence explaining industry + role selection.",
+  "cv_skills": [
+    {"group": "Group label (e.g. Digital Marketing & Analytics)", "skills": "comma-separated skills most relevant to this JD"},
+    {"group": "Content & Campaign Management", "skills": "relevant skills"},
+    {"group": "Tools", "skills": "relevant tools only"},
+    {"group": "Languages", "skills": "Mandarin (native), English (IELTS 7.5), French (DELF B1)"}
+  ]
+}
+
+Select 3-5 skills groups. Each group should contain only skills directly relevant to this specific JD. Do not pad with irrelevant skills.
+
+Job Description:
+${jd}`;
+
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1400,messages:[{role:"user",content:prompt}]})});
+    const data = await res.json();
+    const result = JSON.parse(data.content.map(c=>c.text||'').join('').replace(/```json|```/g,'').trim());
+
+    autoSel('ind', result.industry);
+    autoSel('role', result.role);
+    if (result.language) setLang(result.language);
+    S.company = result.company_name || '';
+    S.questions = result.questions || [];
+
+    // Build skills block
+    let skillsHtml = '';
+    if (result.cv_skills && result.cv_skills.length) {
+      skillsHtml = `<div style="margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--green-border)">
+        <div style="font-family:'DM Mono',monospace;font-size:.54rem;letter-spacing:.15em;text-transform:uppercase;color:var(--green);margin-bottom:.6rem">CV Skills — Recommended for this JD</div>
+        <div style="display:flex;flex-direction:column;gap:.45rem">
+          ${result.cv_skills.map(g=>`
+            <div>
+              <span style="font-family:'DM Mono',monospace;font-size:.62rem;font-weight:400;color:var(--ink)">${g.group}:</span>
+              <span style="font-size:.84rem;color:var(--ink-soft);line-height:1.5"> ${g.skills}</span>
+            </div>`).join('')}
+        </div>
+        <button onclick="copySkills(this)" data-skills="${result.cv_skills.map(g=>g.group+':\n'+g.skills).join('\n\n').replace(/"/g,'&quot;')}" style="margin-top:.7rem;background:var(--green);color:white;border:none;padding:.25rem .65rem;font-family:'DM Mono',monospace;font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-radius:2px">Copy Skills</button>
+      </div>`;
+    }
+
+    document.getElementById('aiTxt').innerHTML =
+      `<strong>→ ${IND_LBL[result.industry]} × ${ROLE_LBL[result.role]}</strong> (${result.language==='en'?'English':'Français'})<br>
+       <span style="font-size:.78rem;color:var(--ink-soft);font-style:italic">${result.reasoning}</span><br>
+       <span style="font-family:'DM Mono',monospace;font-size:.54rem;letter-spacing:.1em;color:var(--ink-faint);text-transform:uppercase">Company: </span><strong>${S.company}</strong>${skillsHtml}`;
+    document.getElementById('aiStrip').style.display = 'block';
+
+    if (S.questions.length > 0) {
+      document.getElementById('qaWrap').innerHTML = S.questions.map((q,i) => `
+        <div class="q-item">
+          <div class="q-lbl">Q${i+1} — ${q.label}</div>
+          <div class="q-txt">${q.question}</div>
+          <textarea class="q-ans" id="ans${i}" placeholder="簡單說就好，一兩句話…" rows="2"></textarea>
+        </div>`).join('');
+      // update the card header label
+      document.querySelector('#qaCard .lbl').textContent = `00b — Personal Connection + Why ${S.company||'[Company]'}`;
+      document.getElementById('qaCard').style.display = 'block';
+      document.getElementById('connResult').style.display = 'none';
+      document.getElementById('regenLink').style.display = 'none';
+    }
+    render();
+  } catch(e) {
+    document.getElementById('aiTxt').innerHTML = '<span style="color:var(--red)">Analysis failed. Please select manually.</span>';
+    document.getElementById('aiStrip').style.display = 'block';
+  }
+  btn.disabled = false; btn.innerHTML = 'Analyse JD';
+}
+
+// ─── GENERATE CONNECTION + WHY ────────────────────────────────────
+async function generateConnection() {
+  const answers = S.questions.map((q,i) => {
+    const v = document.getElementById(`ans${i}`)?.value?.trim() || '';
+    return v ? `Q: ${q.question}\nA: ${v}` : null;
+  }).filter(Boolean);
+  if (!answers.length) return;
+
+  const btn = document.getElementById('genConnBtn');
+  btn.disabled = true; btn.innerHTML = '<span class="spin"></span>Generating...';
+
+  const prompt = `You are writing for Alika (Yu-Chen Li), applying to ${S.company || 'a luxury brand'}.
+
+She answered these personal questions:
+${answers.join('\n\n')}
+
+Write TWO things in ${S.lang==='en'?'English':'French'}:
+
+PART 1 — OPENING SENTENCE (1-2 sentences):
+A personal, specific sentence to append to her cover letter opening paragraph. Based ONLY on what she shared. Concrete, not generic. No "I have always been passionate". No em-dashes.
+
+PART 2 — WHY THIS COMPANY paragraph (2-3 sentences):
+A genuine "Why [company]" paragraph based on her specific answer. Must reference something real she mentioned. First person. ${S.lang==='en'?'IELTS 6.5-7 English, human tone.':'DELF B1-B2 French, sincère et naturel.'}
+
+Return ONLY this format (no quotes, no extra text):
+OPENING: [the 1-2 sentences]
+WHY: [the 2-3 sentences]`;
+
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:500,messages:[{role:"user",content:prompt}]})});
+    const data = await res.json();
+    const text = data.content.map(c=>c.text||'').join('').trim();
+    const openMatch = text.match(/OPENING:\s*([\s\S]*?)(?=WHY:|$)/i);
+    const whyMatch = text.match(/WHY:\s*([\s\S]*?)$/i);
+    S.connSentence = openMatch ? openMatch[1].trim() : text;
+    S.whySentence = whyMatch ? whyMatch[1].trim() : '';
+
+    document.getElementById('connTxt').textContent = S.connSentence;
+    document.getElementById('whyConnTxt').innerHTML = S.whySentence ?
+      `<strong style="font-family:'DM Mono',monospace;font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)">Why ${S.company||'[Company]'} →</strong><br>${S.whySentence}` : '';
+    document.getElementById('connResult').style.display = 'block';
+    document.getElementById('regenLink').style.display = 'block';
+    render();
+  } catch(e) {
+    document.getElementById('connTxt').textContent = 'Generation failed. Please try again.';
+    document.getElementById('connResult').style.display = 'block';
+  }
+  btn.disabled = false; btn.innerHTML = 'Generate My Connection + Why';
+}
+
+// ─── BUILD LETTER TEXT ────────────────────────────────────────────
+function buildLetter() {
+  const l = S.lang;
+  let opening = HOOKS[S.ind][l];
+  if (S.connSentence) opening += ' ' + S.connSentence;
+  const whyPara = S.whySentence || (l==='en'?`[WHY THIS COMPANY — fill in your specific reason for applying to ${S.company||'this brand'}]`:`[POURQUOI CETTE ENTREPRISE — à compléter pour ${S.company||'cette marque'}]`);
+  return [
+    l==='en'?'Dear Hiring Team,':'Madame, Monsieur,',
+    opening,
+    INTRO[l],
+    EXP[S.role][l],
+    whyPara,
+    CLOSING[l]
+  ].join('\n\n');
+}
+
+// ─── COMPANY NAME GUARD ───────────────────────────────────────────
+function checkCompanyPollution(text) {
+  if (!S.company) return [];
+  const found = [];
+  BRAND_NAMES.forEach(b => {
+    if (b.toLowerCase() !== S.company.toLowerCase() && text.includes(b)) found.push(b);
+  });
+  return found;
+}
+
+function showWarning(names) {
+  const el = document.getElementById('coWarn');
+  if (names.length === 0) { el.style.display='none'; return; }
+  el.style.display = 'block';
+  el.innerHTML = `⚠ Company name check: found <strong>${names.join(', ')}</strong> in this letter — make sure these shouldn't be replaced with <strong>${S.company}</strong>.`;
+}
+
+// ─── RENDER ───────────────────────────────────────────────────────
+function autoSel(type, val) {
+  document.querySelectorAll(`#${type==='ind'?'ind':'role'}Opts .opt`).forEach(b=>b.classList.toggle('active',b.dataset.val===val));
+  S[type] = val;
+}
+
+function selOpt(type, btn) {
+  document.querySelectorAll(`#${type==='ind'?'ind':'role'}Opts .opt`).forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  S[type] = btn.dataset.val;
+  S.polished = null; S.deai = null;
+  document.getElementById('viewTog').style.display = 'none';
+  document.getElementById('polishBtn').classList.remove('on');
+  render();
+}
+
+function setLang(lang) {
+  S.lang = lang;
+  document.getElementById('lEN').classList.toggle('active',lang==='en');
+  document.getElementById('lFR').classList.toggle('active',lang==='fr');
+  render();
+}
+
+function render() {
+  if (!S.ind || !S.role) return;
+  const l = S.lang;
+  let opening = HOOKS[S.ind][l];
+  if (S.connSentence) opening += ' ' + S.connSentence;
+  const whyPara = S.whySentence || (l==='en'?`[WHY THIS COMPANY — fill in your specific reason for applying to ${S.company||'this brand'}]`:`[POURQUOI CETTE ENTREPRISE — à compléter pour ${S.company||'cette marque'}]`);
+  const parts = [l==='en'?'Dear Hiring Team,':'Madame, Monsieur,', opening, INTRO[l], EXP[S.role][l], whyPara, CLOSING[l]];
+
+  const html = parts.map((p,i) => {
+    let safe = p.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\[.*?\]/g,m=>`<span class="ph">${m}</span>`);
+    if (i===1 && S.connSentence) {
+      const esc = S.connSentence.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+      safe = safe.replace(esc,`<span class="ph-b">${esc}</span>`);
+    }
+    return safe.split('\n\n').map(b=>`<p>${b.replace(/\n/g,'<br>')}</p>`).join('');
+  }).join('');
+
+  document.getElementById('letterOut').innerHTML = `<div class="fi">${html}</div>`;
+  const tags = `<span class="tag">${IND_LBL[S.ind]}</span><span class="tag">${ROLE_LBL[S.role]}</span><span class="tag">${l==='en'?'English':'Français'}</span>${S.connSentence?'<span class="tag bt">+ Personal</span>':''}${S.whySentence?'<span class="tag bt">+ Why</span>':''}${S.polished?'<span class="tag pt">✦ Polished</span>':''}${S.deai?'<span class="tag rt">⊘ De-AI</span>':''}`;
+  document.getElementById('tagArea').innerHTML = tags;
+  document.getElementById('cvList').innerHTML = CV_ITEMS[S.role].map(i=>`<li>${i}</li>`).join('');
+  document.getElementById('cvBox').style.display = 'block';
+  document.getElementById('emptyState').style.display = 'none';
+  document.getElementById('outContent').style.display = 'block';
+  showWarning(checkCompanyPollution(buildLetter()));
+  if (!S.polished && !S.deai) { document.getElementById('viewTog').style.display='none'; switchView('draft'); }
+}
+
+// ─── POLISH ───────────────────────────────────────────────────────
+async function polishLetter() {
+  if (!S.ind || !S.role) return;
+  const btn = document.getElementById('polishBtn');
+  btn.disabled = true; btn.innerHTML = `<span class="spin" style="border-color:rgba(107,79,138,.25);border-top-color:var(--purple)"></span>Polishing...`;
+  const raw = buildLetter();
+
+  const prompt = `Rewrite the following cover letter for Alika (Yu-Chen Li) applying to ${S.company||'a luxury brand'}.
+
+${ALIKA_VOICE}
+
+IMPORTANT: Do NOT mention any other luxury brand names in this letter except "${S.company||'[company]'}". If any appear, remove or replace them.
+
+LETTER TO REWRITE:
+${raw}
+
+Return ONLY the rewritten letter. No explanation, no quotes, no tags.`;
+
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1500,messages:[{role:"user",content:prompt}]})});
+    const data = await res.json();
+    S.polished = data.content.map(c=>c.text||'').join('').trim();
+    showVersion('polished', S.polished);
+    buildDiff(raw, S.polished, 'polished');
+    document.getElementById('viewTog').style.display = 'flex';
+    document.getElementById('vDeAI').style.display = 'none';
+    switchView('polished');
+    btn.classList.add('on');
+    showWarning(checkCompanyPollution(S.polished));
+    render();
+  } catch(e) { alert('Polish failed. Please try again.'); }
+  btn.disabled = false; btn.innerHTML = '✦ Polish in My Voice';
+}
+
+// ─── DE-AI ────────────────────────────────────────────────────────
+async function deAILetter() {
+  if (!S.ind || !S.role) return;
+  const btn = document.getElementById('deAIBtn');
+  btn.disabled = true; btn.innerHTML = `<span class="spin" style="border-color:rgba(192,57,43,.25);border-top-color:var(--red)"></span>De-AI-ing...`;
+  const base = S.polished || buildLetter();
+
+  const prompt = `Clean the following cover letter to remove AI-sounding language. Apply these specific rules:
+
+REMOVE / REPLACE:
+- "passionate", "keen", "eager to", "leverage", "seamlessly", "dynamic", "spearheaded", "adept at", "proficient in", "honed", "showcase", "impactful", "transformative", "innovative approach"
+- Any sentence starting with "I am passionate about" or "I am eager to"
+- Em-dashes (—) → replace with commas or rephrase
+- Overlong compound sentences → break into 2 shorter sentences
+- Generic claims not backed by a specific example → either add a specific example OR remove the claim
+- Any mention of other luxury brands except "${S.company||'[company]'}"
+
+KEEP:
+- All factual data (numbers, metrics, dates, company names)
+- The overall structure and meaning
+- Alika's authentic voice (observation-based, honest, specific)
+
+Return ONLY the cleaned letter. No explanation.
+
+LETTER:
+${base}`;
+
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1500,messages:[{role:"user",content:prompt}]})});
+    const data = await res.json();
+    S.deai = data.content.map(c=>c.text||'').join('').trim();
+    showVersion('deai', S.deai);
+    buildDiff(base, S.deai, 'deai');
+    document.getElementById('viewTog').style.display = 'flex';
+    document.getElementById('vDeAI').style.display = 'inline-block';
+    switchView('deai');
+    showWarning(checkCompanyPollution(S.deai));
+    render();
+  } catch(e) { alert('De-AI failed. Please try again.'); }
+  btn.disabled = false; btn.innerHTML = '⊘ De-AI';
+}
+
+function showVersion(id, text) {
+  const html = text.split('\n\n').map(p=>`<p>${p.replace(/\n/g,'<br>').replace(/&/g,'&amp;').replace(/</g,'&lt;')}</p>`).join('');
+  document.getElementById(`${id}Out`).innerHTML = `<div class="fi">${html}</div>`;
+}
+
+function buildDiff(before, after, type) {
+  const bp = before.split('\n\n'), ap = after.split('\n\n');
+  let html = '';
+  for (let i = 0; i < Math.max(bp.length,ap.length); i++) {
+    const b=(bp[i]||'').trim(), a=(ap[i]||'').trim();
+    if (b!==a) html += `<div class="diff-sec">
+      <div><span class="dlbl be">Before</span></div>
+      <div class="dtxt be">${b.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>')}</div>
+      <div style="margin-top:.45rem"><span class="dlbl af">${type==='deai'?'De-AI':'Polished'}</span></div>
+      <div class="dtxt af">${a.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>')}</div>
+    </div>`;
+  }
+  document.getElementById('diffContent').innerHTML = html || '<p style="color:var(--ink-faint);font-style:italic;font-size:.9rem">No major changes detected.</p>';
+}
+
+function switchView(v) {
+  S.currentView = v;
+  ['draft','polished','deai'].forEach(id => {
+    const el = document.getElementById(`${id}View`);
+    if (el) el.style.display = v===id ? 'block' : 'none';
+  });
+  document.getElementById('diffView').style.display = v==='diff'?'block':'none';
+  document.querySelectorAll('.vbtn').forEach(b=>b.classList.remove('active'));
+  const active = document.getElementById(`v${v.charAt(0).toUpperCase()+v.slice(1)}`);
+  if (active) active.classList.add('active');
+}
+
+// ─── COPY — with fallback ─────────────────────────────────────────
+function copyLetter() {
+  let text;
+  if (S.currentView==='deai' && S.deai) text = S.deai;
+  else if (S.currentView==='polished' && S.polished) text = S.polished;
+  else text = buildLetter();
+
+  const fallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = 'Copied ✓'; btn.classList.add('ok');
+    setTimeout(()=>{ btn.textContent='Copy Letter'; btn.classList.remove('ok'); },2000);
+  };
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(()=>{
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = 'Copied ✓'; btn.classList.add('ok');
+      setTimeout(()=>{ btn.textContent='Copy Letter'; btn.classList.remove('ok'); },2000);
+    }).catch(fallback);
+  } else { fallback(); }
+}
+
+function copySkills(btn) {
+  const text = btn.dataset.skills.replace(/&quot;/g,'"');
+  const fallback = () => { const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t); };
+  if (navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(fallback);
+  else fallback();
+  btn.textContent='Copied ✓'; setTimeout(()=>btn.textContent='Copy Skills',1800);
+}
+
+function copyConn() {
+  const text = S.connSentence || '';
+  if (navigator.clipboard) navigator.clipboard.writeText(text);
+  else { const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t); }
+  const btn = document.querySelector('.csm-btn');
+  btn.textContent='✓'; setTimeout(()=>btn.textContent='Copy Opening',1500);
+}
+
+// ─── CHAT ─────────────────────────────────────────────────────────
+function chatKey(e) { if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat();} }
+
+function clearChat() {
+  S.chatHistory = [];
+  document.getElementById('chatMsgs').innerHTML = `<div class="msg"><div class="av a">A</div><div class="mb a"><div class="ml">Assistant</div>Chat cleared. 繼續告訴我想怎麼改吧！</div></div>`;
+}
+
+function appendMsg(role, html, suggestion) {
+  const el = document.createElement('div'); el.className = 'msg';
+  const isAI = role==='ai';
+  el.innerHTML = `<div class="av ${isAI?'a':'u'}">${isAI?'A':'Yu'}</div>
+    <div class="mb ${isAI?'a':'u'} fi"><div class="ml">${isAI?'Assistant':'You'}</div>
+    ${html}
+    ${suggestion?`<br><button class="apply-btn" onclick="applyChat(this)">Apply to Letter</button>`:''}</div>`;
+  if (suggestion) el.querySelector('.apply-btn').dataset.text = suggestion;
+  const c = document.getElementById('chatMsgs');
+  c.appendChild(el); c.scrollTop = c.scrollHeight;
+}
+
+async function sendChat() {
+  const input = document.getElementById('chatIn');
+  const msg = input.value.trim(); if (!msg) return;
+  const btn = document.getElementById('chatSend');
+  btn.disabled = true; btn.innerHTML = '<span class="spin"></span>';
+  input.value = '';
+
+  appendMsg('user', msg.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>'), null);
+
+  // Get the best current version of the letter
+  const currentLetter = S.currentView==='deai'&&S.deai ? S.deai :
+                        S.currentView==='polished'&&S.polished ? S.polished :
+                        buildLetter();
+
+  S.chatHistory.push({role:'user', content: msg});
+
+  const system = `You are a cover letter editor for Alika (Yu-Chen Li), applying to ${S.company||'a luxury brand'} for a ${ROLE_LBL[S.role]||'marketing'} internship.
+
+CURRENT LETTER (this is what you are editing):
+---
+${currentLetter}
+---
+
+ALIKA'S PROFILE:
+- Dual Master's: NEOMA Business School + Politecnico di Milano, International Luxury Management
+- Digital: [User's paid media campaign experience with metrics], [social media management with metrics], [SEO/analytics tools experience]
+- PR: [Editorial leadership experience], [brand communications experience], [copywriting experience]  
+- Brand: [Competitive intelligence / brand strategy work], [relevant coursework]
+- Languages: [User's language profile]
+- Market background: [User's regional perspective]
+
+${ALIKA_VOICE}
+
+RULES:
+- Understand her request even if written in Chinese
+- Reply in the SAME language she used
+- If she asks to rewrite, edit, shorten, translate, or change tone: output the FULL revised letter between <revised_letter></revised_letter> tags, then briefly explain what changed (1-2 sentences)
+- If she's asking a question or having a discussion: reply conversationally, no revised letter needed
+- NEVER add other luxury brand names except "${S.company||'[company]'}"
+- NEVER invent facts, metrics, or experiences she didn't provide
+- Keep all existing metrics and factual details exactly`;
+
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1800,system,messages:S.chatHistory})});
+    const data = await res.json();
+    const reply = data.content.map(c=>c.text||'').join('').trim();
+    const revMatch = reply.match(/<revised_letter>([\s\S]*?)<\/revised_letter>/);
+    let display = reply.replace(/<revised_letter>[\s\S]*?<\/revised_letter>/g,'').trim();
+    const suggestion = revMatch ? revMatch[1].trim() : null;
+    if (!display && suggestion) display = '已修改如下，確認後點 Apply 套用。';
+    S.chatHistory.push({role:'assistant', content:reply});
+    appendMsg('ai', display.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>'), suggestion);
+  } catch(e) {
+    appendMsg('ai','Something went wrong. Please try again.',null);
+  }
+  btn.disabled = false; btn.innerHTML = 'Send';
+}
+
+function applyChat(btn) {
+  const text = btn.dataset.text;
+  if (!text) return;
+  // Update as polished version
+  S.polished = text;
+  showVersion('polished', text);
+  buildDiff(buildLetter(), text, 'polished');
+  document.getElementById('viewTog').style.display = 'flex';
+  document.getElementById('vDeAI').style.display = 'none';
+  switchView('polished');
+  showWarning(checkCompanyPollution(text));
+  render();
+  btn.textContent = 'Applied ✓'; btn.classList.add('done'); btn.disabled = true;
+  document.getElementById('outContent').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ─── CHAT SHORTCUTS ───────────────────────────────────────────────
+async function digStory() {
+  if (!S.ind || !S.role) { appendMsg('ai','先選好 Industry 和 Role！',null); return; }
+  appendMsg('user','✦ Dig My Story',null);
+  S.chatHistory.push({role:'user',content:`Dig My Story: ask me questions for ${IND_LBL[S.ind]} × ${ROLE_LBL[S.role]} at ${S.company}`});
+  document.getElementById('chatSend').disabled = true;
+
+  const prompt = `Ask Alika 2-3 questions in Traditional Chinese (繁體中文) to uncover genuine personal stories for her cover letter.
+
+Company: ${S.company||'luxury brand'}, Industry: ${IND_LBL[S.ind]}, Role: ${ROLE_LBL[S.role]}
+
+Questions must be:
+- About REAL sensory or emotional moments (a product she tried, store she visited, ad that caught her, person she observed)  
+- Specific to ${IND_LBL[S.ind]} — not generic "why luxury" questions
+- Casual, conversational tone — like a friend asking
+- One sentence each
+
+Output ONLY the numbered questions. No preamble.`;
+
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:350,messages:[{role:"user",content:prompt}]})});
+    const data = await res.json();
+    const reply = data.content.map(c=>c.text||'').join('').trim();
+    S.chatHistory.push({role:'assistant',content:reply});
+    appendMsg('ai',reply.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>'),null);
+  } catch(e) { appendMsg('ai','Failed. Please try again.',null); }
+  document.getElementById('chatSend').disabled = false;
+}
+
+function quickShorten() {
+  document.getElementById('chatIn').value = 'This letter is a bit long. Please shorten the experience paragraph — keep the key numbers but cut anything repetitive.';
+  document.getElementById('chatIn').focus();
+}
+
+function quickTranslate() {
+  const target = S.lang==='en'?'French':'English';
+  document.getElementById('chatIn').value = `Please translate the full letter to ${target}.`;
+  document.getElementById('chatIn').focus();
+}
+</script>
+</body>
+</html>
